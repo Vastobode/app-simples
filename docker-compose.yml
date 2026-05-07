@@ -1,27 +1,28 @@
 services:
   db:
     image: postgres:15-alpine
-    container_name: joao_db
+    container_name: nikolas_db
     environment:
       POSTGRES_USER: fatec_user
       POSTGRES_PASSWORD: fatec_password
       POSTGRES_DB: todolist
     volumes:
-      - joao_data:/var/lib/postgresql/data
+      - nikolas_data:/var/lib/postgresql/data
 
   api:
     build: ./backend
-    container_name: joao_api
+    image: nikolascruz8/todolist-api:latest
+    container_name: nikolas_api
     restart: always
     environment:
       DB_HOST: db
     depends_on:
       - db
     ports:
-      - "3001:3000"
+      - "8028:3000"
 
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000/tarefas"]
+      test: ["CMD", "curl", "-f", "http://localhost:8028/tarefas"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -35,12 +36,13 @@ services:
     
   web:
     build: ./frontend
-    container_name: joao_web
+    image: nikolascruz8/todolist-web:latest
+    container_name: nikolas_web
     ports:
-      - "8001:80"
+      - "8028:80"
     depends_on:
       api:
         condition: service_healthy
 
 volumes:
-  joao_data:
+  nikolas_data:

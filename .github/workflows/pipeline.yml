@@ -41,10 +41,10 @@ jobs:
             # Entra na home do usuário
             cd ~
             # Se o projeto não existe, clona. Se existe, pull.
-            if [ ! -d "joao-app" ]; then
-              git clone https://github.com/${{ github.repository }} joao-app
+            if [ ! -d "nikolas-app" ]; then
+              git clone https://github.com/${{ github.repository }} nikolas-app
             fi
-            cd joao-app
+            cd nikolas-app
             git pull origin main
             docker compose pull
             # ALTERAÇÃO AQUI: Adicionado --build e --force-recreate
