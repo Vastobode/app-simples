@@ -17,8 +17,23 @@ const pool = new Pool({
 
 // Criar tabela se não existir (SRE mindset: automação de infra)
 const initDb = async () => {
-  await pool.query('CREATE TABLE IF NOT EXISTS tarefas (id SERIAL PRIMARY KEY, titulo TEXT)');
+  let conectado = false;
+
+  while (!conectado) {
+    try {
+      await pool.query(
+        'CREATE TABLE IF NOT EXISTS tarefas (id SERIAL PRIMARY KEY, titulo TEXT)'
+      );
+
+      conectado = true;
+      console.log('conectado');
+    } catch (err) {
+      console.log('aguardando iniciar');
+      await new Promise(resolve => setTimeout(resolve, 5000));
+    }
+  }
 };
+
 initDb();
 
 app.get('/tarefas', async (req, res) => {
