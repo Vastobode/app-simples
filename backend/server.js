@@ -27,8 +27,13 @@ const initDb = async () => {
 
       conectado = true;
       console.log('conectado');
+
+      app.listen(3000, () => {
+        console.log('rodando na porta 3000');
+      });
+
     } catch (err) {
-      console.log('aguardando iniciar');
+      console.log('Aguardando iniciar');
       await new Promise(resolve => setTimeout(resolve, 5000));
     }
   }
@@ -46,5 +51,3 @@ app.post('/tarefas', async (req, res) => {
   await pool.query('INSERT INTO tarefas (titulo) VALUES ($1)', [titulo]);
   res.sendStatus(201);
 });
-
-app.listen(3000, () => console.log('Backend rodando na porta 3000'));
